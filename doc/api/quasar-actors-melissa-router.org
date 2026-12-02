@@ -1,0 +1,16 @@
+#+TITLE: API Reference — QUASAR.ACTORS.MELISSA.ROUTER
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Functions
+*** make-request-router
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA.ROUTER
+:END:
+#+begin_src lisp
+(make-request-router (QUASAR.ACTORS.MELISSA.ROUTER::ACTOR-SYSTEM
+ QUASAR.ACTORS.MELISSA.ROUTER::INITIAL-WORKER-ROUTER
+ QUASAR.ACTORS.MELISSA.ROUTER::FORWARDER))
+#+end_src
+Undocumented in source.

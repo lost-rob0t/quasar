@@ -1,0 +1,95 @@
+#+TITLE: API Reference — QUASAR.AUTODIG.STORE
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** filesystem-run-store
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.AUTODIG.STORE
+:END:
+Undocumented in source.
+- Slots: =path=, =lock=
+*** journal-run-store
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.AUTODIG.STORE
+:END:
+Undocumented in source.
+- Slots: =workspace-store=
+*** run-store
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.AUTODIG.STORE
+:END:
+Undocumented in source.
+
+* Conditions
+*** corrupt-run-store
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: QUASAR.AUTODIG.STORE
+:END:
+Undocumented in source.
+- Slots: =path=, =reason=
+
+* Functions
+*** make-filesystem-run-store
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.AUTODIG.STORE
+:END:
+#+begin_src lisp
+(make-filesystem-run-store (&KEY
+ (QUASAR.AUTODIG.STORE::PATH (QUASAR.CONFIG:DEFAULT-AUTODIG-FILESYSTEM-PATH))))
+#+end_src
+Undocumented in source.
+*** make-journal-run-store
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.AUTODIG.STORE
+:END:
+#+begin_src lisp
+(make-journal-run-store (QUASAR.AUTODIG.STORE::WORKSPACE-STORE))
+#+end_src
+Undocumented in source.
+*** workspace-run-file
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.AUTODIG.STORE
+:END:
+#+begin_src lisp
+(workspace-run-file (QUASAR.AUTODIG.STORE::STORE QUASAR.AUTODIG.STORE::WORKSPACE-ID))
+#+end_src
+Return the bounded derived path for WORKSPACE-ID.
+The caller-provided workspace text is never used as a pathname component.
+
+* Generic Functions
+*** append-run-event
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.AUTODIG.STORE
+:END:
+#+begin_src lisp
+(append-run-event (QUASAR.AUTODIG.STORE::STORE QUASAR.AUTODIG.STORE::WORKSPACE-ID
+ QUASAR.AUTODIG.STORE::EVENT))
+#+end_src
+Undocumented in source.
+*** close-run-store
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.AUTODIG.STORE
+:END:
+#+begin_src lisp
+(close-run-store (QUASAR.AUTODIG.STORE::STORE))
+#+end_src
+Undocumented in source.
+*** run-events
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.AUTODIG.STORE
+:END:
+#+begin_src lisp
+(run-events (QUASAR.AUTODIG.STORE::STORE QUASAR.AUTODIG.STORE::WORKSPACE-ID))
+#+end_src
+Undocumented in source.

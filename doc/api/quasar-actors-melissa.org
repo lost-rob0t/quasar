@@ -1,0 +1,793 @@
+#+TITLE: API Reference — QUASAR.ACTORS.MELISSA
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** +default-melissa-service+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+personator-search
+*** +default-melissa-worker-count+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+
+* Types and Classes
+*** canonical-entity
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+- Slots: =kind=, =id=, =dataset=, =title=, =data=, =extensions=
+*** melissa-completed
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+- Slots: =request-id=, =entity=
+*** melissa-config
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+- Slots: =license-key=, =transmission-reference=, =default-country=, =connect-timeout=, =read-timeout=, =personator-columns=, =personator-options=
+*** melissa-error
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+- Slots: =request-id=, =requestor=, =stage=, =condition=, =retryable-p=
+*** melissa-forward
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+- Slots: =request-id=, =requestor=, =entity=
+*** melissa-http-request
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+- Slots: =request-id=, =entity=, =options=, =on-success=, =on-error=
+*** melissa-lookup
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+- Slots: =request-id=, =requestor=, =entity=, =options=
+*** melissa-lookup-result
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+- Slots: =request-id=, =requestor=, =original-entity=, =raw-result=, =provenance=
+*** melissa-normalize
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+- Slots: =request-id=, =requestor=, =original-entity=, =raw-result=, =provenance=
+*** melissa-request
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+- Slots: =request-id=, =requestor=, =entity=, =options=
+*** melissa-router-update
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+- Slots: =router=
+*** melissa-subsystem
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+Undocumented in source.
+- Slots: =actor-system=, =config=, =transport=, =worker-count=, =supervisor=, =request-router=, =worker-router=, =workers=, =normalizer=, =forwarder=, =http-bridge=, =stopped-p=
+
+* Functions
+*** canonical-entity-data
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(canonical-entity-data (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** canonical-entity-dataset
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(canonical-entity-dataset (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** canonical-entity-extensions
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(canonical-entity-extensions (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** canonical-entity-from-json
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(canonical-entity-from-json (QUASAR.ACTORS.MELISSA::OBJECT))
+#+end_src
+Undocumented in source.
+*** canonical-entity-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(canonical-entity-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** canonical-entity-kind
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(canonical-entity-kind (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** canonical-entity-title
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(canonical-entity-title (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** canonical-entity-to-json
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(canonical-entity-to-json (QUASAR.ACTORS.MELISSA::ENTITY))
+#+end_src
+Undocumented in source.
+*** json-object-put
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(json-object-put (QUASAR.ACTORS.MELISSA::OBJECT QUASAR.ACTORS.MELISSA::KEY
+ QUASAR.ACTORS.MELISSA::VALUE))
+#+end_src
+Undocumented in source.
+*** json-options-to-plist
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(json-options-to-plist (QUASAR.ACTORS.MELISSA::OBJECT))
+#+end_src
+Undocumented in source.
+*** make-canonical-entity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(make-canonical-entity (&KEY ((:KIND #:KIND) NIL) ((:ID #:ID) NIL) ((:DATASET #:DATASET) NIL)
+ ((:TITLE #:TITLE) NIL) ((:DATA #:DATA) NIL) ((:EXTENSIONS #:EXTENSIONS) NIL)))
+#+end_src
+Undocumented in source.
+*** make-melissa-completed
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(make-melissa-completed (&KEY ((:REQUEST-ID #:REQUEST-ID) NIL) ((:ENTITY #:ENTITY) NIL)))
+#+end_src
+Undocumented in source.
+*** make-melissa-config
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(make-melissa-config (&KEY ((:LICENSE-KEY #:LICENSE-KEY) NIL)
+ ((:TRANSMISSION-REFERENCE #:TRANSMISSION-REFERENCE) "Quasar")
+ ((:DEFAULT-COUNTRY #:DEFAULT-COUNTRY) "US")
+ ((:CONNECT-TIMEOUT #:CONNECT-TIMEOUT) 10) ((:READ-TIMEOUT #:READ-TIMEOUT) 25)
+ ((:PERSONATOR-COLUMNS #:PERSONATOR-COLUMNS)
+  "PreviousAddress,DateOfBirth,DateOfDeath,Email,MelissaIdentityKey,MoveDate,Phone,Suffix")
+ ((:PERSONATOR-OPTIONS #:PERSONATOR-OPTIONS)
+  "SearchType:Auto,SearchConditions:progressive,RecordsPerPage:10,MaxEmail:10,MaxPhone:10")))
+#+end_src
+Undocumented in source.
+*** make-melissa-error
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(make-melissa-error (&KEY ((:REQUEST-ID #:REQUEST-ID) NIL) ((:REQUESTOR #:REQUESTOR) NIL)
+ ((:STAGE #:STAGE) NIL) ((:CONDITION #:CONDITION) NIL)
+ ((:RETRYABLE-P #:RETRYABLE-P) NIL)))
+#+end_src
+Undocumented in source.
+*** make-melissa-forward
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(make-melissa-forward (&KEY ((:REQUEST-ID #:REQUEST-ID) NIL) ((:REQUESTOR #:REQUESTOR) NIL)
+ ((:ENTITY #:ENTITY) NIL)))
+#+end_src
+Undocumented in source.
+*** make-melissa-http-request
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(make-melissa-http-request (&KEY ((:REQUEST-ID #:REQUEST-ID) NIL) ((:ENTITY #:ENTITY) NIL)
+ ((:OPTIONS #:OPTIONS) NIL) ((:ON-SUCCESS #:ON-SUCCESS) NIL)
+ ((:ON-ERROR #:ON-ERROR) NIL)))
+#+end_src
+Undocumented in source.
+*** make-melissa-lookup
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(make-melissa-lookup (&KEY ((:REQUEST-ID #:REQUEST-ID) NIL) ((:REQUESTOR #:REQUESTOR) NIL)
+ ((:ENTITY #:ENTITY) NIL) ((:OPTIONS #:OPTIONS) NIL)))
+#+end_src
+Undocumented in source.
+*** make-melissa-lookup-result
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(make-melissa-lookup-result (&KEY ((:REQUEST-ID #:REQUEST-ID) NIL) ((:REQUESTOR #:REQUESTOR) NIL)
+ ((:ORIGINAL-ENTITY #:ORIGINAL-ENTITY) NIL) ((:RAW-RESULT #:RAW-RESULT) NIL)
+ ((:PROVENANCE #:PROVENANCE) NIL)))
+#+end_src
+Undocumented in source.
+*** make-melissa-normalize
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(make-melissa-normalize (&KEY ((:REQUEST-ID #:REQUEST-ID) NIL) ((:REQUESTOR #:REQUESTOR) NIL)
+ ((:ORIGINAL-ENTITY #:ORIGINAL-ENTITY) NIL) ((:RAW-RESULT #:RAW-RESULT) NIL)
+ ((:PROVENANCE #:PROVENANCE) NIL)))
+#+end_src
+Undocumented in source.
+*** make-melissa-request
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(make-melissa-request (&KEY ((:REQUEST-ID #:REQUEST-ID) NIL) ((:REQUESTOR #:REQUESTOR) NIL)
+ ((:ENTITY #:ENTITY) NIL) ((:OPTIONS #:OPTIONS) NIL)))
+#+end_src
+Undocumented in source.
+*** make-melissa-router-update
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(make-melissa-router-update (&KEY ((:ROUTER #:ROUTER) NIL)))
+#+end_src
+Undocumented in source.
+*** melissa-completed-entity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-completed-entity (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-completed-request-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-completed-request-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-config-connect-timeout
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-config-connect-timeout (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-config-default-country
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-config-default-country (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-config-license-key
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-config-license-key (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-config-personator-columns
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-config-personator-columns (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-config-personator-options
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-config-personator-options (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-config-read-timeout
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-config-read-timeout (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-config-transmission-reference
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-config-transmission-reference (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-error-condition
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-error-condition (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-error-request-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-error-request-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-error-requestor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-error-requestor (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-error-retryable-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-error-retryable-p (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-error-stage
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-error-stage (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-forward-entity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-forward-entity (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-forward-request-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-forward-request-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-forward-requestor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-forward-requestor (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-http-request-entity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-http-request-entity (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-http-request-on-error
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-http-request-on-error (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-http-request-on-success
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-http-request-on-success (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-http-request-options
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-http-request-options (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-http-request-request-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-http-request-request-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-lookup-entity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-lookup-entity (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-lookup-options
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-lookup-options (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-lookup-request-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-lookup-request-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-lookup-requestor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-lookup-requestor (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-lookup-result-original-entity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-lookup-result-original-entity (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-lookup-result-provenance
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-lookup-result-provenance (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-lookup-result-raw-result
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-lookup-result-raw-result (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-lookup-result-request-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-lookup-result-request-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-lookup-result-requestor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-lookup-result-requestor (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-normalize-original-entity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-normalize-original-entity (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-normalize-provenance
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-normalize-provenance (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-normalize-raw-result
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-normalize-raw-result (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-normalize-request-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-normalize-request-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-normalize-requestor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-normalize-requestor (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-request-entity
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-request-entity (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-request-options
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-request-options (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-request-request-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-request-request-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-request-requestor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-request-requestor (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** melissa-router-update-router
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-router-update-router (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+
+* Generic Functions
+*** melissa-subsystem-actor-system
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-subsystem-actor-system (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** melissa-subsystem-config
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-subsystem-config (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** melissa-subsystem-forwarder
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-subsystem-forwarder (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** melissa-subsystem-http-bridge
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-subsystem-http-bridge (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** melissa-subsystem-normalizer
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-subsystem-normalizer (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** melissa-subsystem-request-router
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-subsystem-request-router (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** melissa-subsystem-stopped-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-subsystem-stopped-p (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** melissa-subsystem-supervisor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-subsystem-supervisor (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** melissa-subsystem-transport
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-subsystem-transport (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** melissa-subsystem-worker-count
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-subsystem-worker-count (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** melissa-subsystem-worker-router
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-subsystem-worker-router (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** melissa-subsystem-workers
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA
+:END:
+#+begin_src lisp
+(melissa-subsystem-workers (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.

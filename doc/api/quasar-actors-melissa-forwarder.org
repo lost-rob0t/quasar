@@ -1,0 +1,14 @@
+#+TITLE: API Reference — QUASAR.ACTORS.MELISSA.FORWARDER
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Functions
+*** make-forwarder-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA.FORWARDER
+:END:
+#+begin_src lisp
+(make-forwarder-actor (QUASAR.ACTORS.MELISSA.FORWARDER::ACTOR-SYSTEM))
+#+end_src
+Undocumented in source.

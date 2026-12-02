@@ -1,0 +1,24 @@
+#+TITLE: API Reference — QUASAR.ACTORS.MELISSA.NORMALIZE
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Functions
+*** make-normalizer-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA.NORMALIZE
+:END:
+#+begin_src lisp
+(make-normalizer-actor (QUASAR.ACTORS.MELISSA.NORMALIZE::ACTOR-SYSTEM
+ QUASAR.ACTORS.MELISSA.NORMALIZE::FORWARDER))
+#+end_src
+Undocumented in source.
+*** normalize-melissa-result
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA.NORMALIZE
+:END:
+#+begin_src lisp
+(normalize-melissa-result (QUASAR.ACTORS.MELISSA.NORMALIZE::MESSAGE))
+#+end_src
+Undocumented in source.

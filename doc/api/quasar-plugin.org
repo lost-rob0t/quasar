@@ -1,0 +1,124 @@
+#+TITLE: API Reference — QUASAR.PLUGIN
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** *default-user-storage-bytes*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.PLUGIN
+:END:
+Default per-user local storage allowance: 5 GiB.
+*** *shared-local-session-enabled*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.PLUGIN
+:END:
+Desktop compatibility switch. Hosted init files must set this to NIL.
+*** *websocket-allowed-origins*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.PLUGIN
+:END:
+Exact browser origins accepted by the WebSocket server.
+*** +development-origins+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.PLUGIN
+:END:
+Undocumented in source.
+
+* Functions
+*** add-session-registered-hook
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PLUGIN
+:END:
+#+begin_src lisp
+(add-session-registered-hook (FUNCTION))
+#+end_src
+Undocumented in source.
+*** authorize-actor-spawn
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PLUGIN
+:END:
+#+begin_src lisp
+(authorize-actor-spawn (QUASAR.PLUGIN::PRINCIPAL QUASAR.PLUGIN::REQUEST))
+#+end_src
+Undocumented in source.
+*** authorize-storage-commit
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PLUGIN
+:END:
+#+begin_src lisp
+(authorize-storage-commit (QUASAR.PLUGIN::PRINCIPAL QUASAR.PLUGIN::WORKSPACE))
+#+end_src
+Reject a candidate workspace that exceeds PRINCIPAL's logical byte quota.
+The check happens before durable commit, so quota failures have no side effects.
+*** notify-session-registered
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PLUGIN
+:END:
+#+begin_src lisp
+(notify-session-registered (QUASAR.PLUGIN::PRINCIPAL QUASAR.PLUGIN::WORKSPACES QUASAR.PLUGIN::CAPABILITIES
+ QUASAR.PLUGIN::AUTHORITY-KIND))
+#+end_src
+Undocumented in source.
+*** remove-session-registered-hook
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PLUGIN
+:END:
+#+begin_src lisp
+(remove-session-registered-hook (FUNCTION))
+#+end_src
+Undocumented in source.
+*** reset-plugin-policy
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PLUGIN
+:END:
+Undocumented in source.
+*** resolve-request-session
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PLUGIN
+:END:
+#+begin_src lisp
+(resolve-request-session (QUASAR.PLUGIN::URL))
+#+end_src
+Undocumented in source.
+*** set-actor-spawn-authorizer
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PLUGIN
+:END:
+#+begin_src lisp
+(set-actor-spawn-authorizer (FUNCTION))
+#+end_src
+Install the one trusted actor-spawn policy gate.
+FUNCTION receives a principal and a property list describing the requested
+actor, parent, sandbox, and resource limits. It must return true to allow.
+*** set-request-session-resolver
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PLUGIN
+:END:
+#+begin_src lisp
+(set-request-session-resolver (FUNCTION))
+#+end_src
+Install a trusted resolver called for each UI boot request.
+The resolver receives the request URL and returns a browser-safe Quasar
+session token or NIL. It must never return upstream API or actor credentials.
+*** set-storage-quota-resolver
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PLUGIN
+:END:
+#+begin_src lisp
+(set-storage-quota-resolver (FUNCTION))
+#+end_src
+Install a trusted per-principal byte-quota resolver. NIL uses 5 GiB.

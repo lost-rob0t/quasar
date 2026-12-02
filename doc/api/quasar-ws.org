@@ -1,0 +1,138 @@
+#+TITLE: API Reference — QUASAR.WS
+System: =QUASAR-WEB=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** +default-allowed-origins+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.WS
+:END:
+Default allowed Origin values for localhost development.
+
+* Types and Classes
+*** websocket-server
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.WS
+:END:
+WebSocket server carrying quasar.control.v1 envelopes both directions.
+   Each connection is isolated to its selected workspace. Events are only
+   delivered to connections subscribed to the same workspace. Origin
+   validation, message-size limits, per-connection rate limiting, and
+   command capability checks are enforced.
+- Slots: =host=, =port=, =plane=, =acceptor=, =connections=, =subscriber-id=, =started-p=, =max-message-size=, =rate-limit-window=, =rate-limit-max=, =allowed-origins=, =capabilities=, =sessions=, =insecure-development-p=, =audit-records=, =lock=
+
+* Functions
+*** attach-subscriber
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WS
+:END:
+#+begin_src lisp
+(attach-subscriber (QUASAR.WS::SERVER))
+#+end_src
+Subscribe the WebSocket server to control-plane events.
+  Events are workspace-scoped: only connections subscribed to the same
+  workspace receive the event.
+*** detach-subscriber
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WS
+:END:
+#+begin_src lisp
+(detach-subscriber (QUASAR.WS::SERVER))
+#+end_src
+Unsubscribe the WebSocket server from control-plane events if subscribed.
+*** make-websocket-server
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WS
+:END:
+#+begin_src lisp
+(make-websocket-server (QUASAR.WS::PLANE &KEY (QUASAR.WS::HOST "127.0.0.1") (QUASAR.WS::PORT 8081)
+ (QUASAR.WS::MAX-MESSAGE-SIZE QUASAR.WS::+DEFAULT-MAX-MESSAGE-SIZE+)
+ (QUASAR.WS::ALLOWED-ORIGINS QUASAR.WS:+DEFAULT-ALLOWED-ORIGINS+)
+ (QUASAR.WS::CAPABILITIES QUASAR.WS::+DEFAULT-CAPABILITIES+)
+ (QUASAR.WS::INSECURE-DEVELOPMENT-P NIL)))
+#+end_src
+Undocumented in source.
+*** register-autodig-worker-session
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WS
+:END:
+#+begin_src lisp
+(register-autodig-worker-session (QUASAR.WS::SERVER QUASAR.WS::TOKEN QUASAR.WS::PRINCIPAL QUASAR.WS::WORKSPACES))
+#+end_src
+Undocumented in source.
+*** register-websocket-session
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WS
+:END:
+#+begin_src lisp
+(register-websocket-session (QUASAR.WS::SERVER QUASAR.WS::TOKEN QUASAR.WS::PRINCIPAL QUASAR.WS::WORKSPACES
+ &KEY (QUASAR.WS::CAPABILITIES QUASAR.WS::+DEFAULT-CAPABILITIES+)
+ (QUASAR.WS::AUTHORITY-KIND :INTERNAL) QUASAR.WS::EXPIRES-AT))
+#+end_src
+Undocumented in source.
+*** start-websocket-server
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WS
+:END:
+#+begin_src lisp
+(start-websocket-server (QUASAR.WS::SERVER))
+#+end_src
+Undocumented in source.
+*** stop-websocket-server
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WS
+:END:
+#+begin_src lisp
+(stop-websocket-server (QUASAR.WS::SERVER))
+#+end_src
+Undocumented in source.
+*** unregister-websocket-session
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WS
+:END:
+#+begin_src lisp
+(unregister-websocket-session (QUASAR.WS::SERVER QUASAR.WS::TOKEN))
+#+end_src
+Revoke TOKEN. Existing connections fail authorization before their next
+command; future handshakes are rejected.
+*** websocket-audit-records
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WS
+:END:
+#+begin_src lisp
+(websocket-audit-records (QUASAR.WS::SERVER))
+#+end_src
+Undocumented in source.
+*** websocket-session-active-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WS
+:END:
+#+begin_src lisp
+(websocket-session-active-p (QUASAR.WS::SERVER QUASAR.WS::TOKEN &OPTIONAL
+ (QUASAR.WS::NOW (GET-UNIVERSAL-TIME))))
+#+end_src
+Return true only while TOKEN is registered and unexpired.
+Expired entries are removed while holding the session-table lock.
+
+* Generic Functions
+*** websocket-server-started-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WS
+:END:
+#+begin_src lisp
+(websocket-server-started-p (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
