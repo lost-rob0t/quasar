@@ -1,0 +1,177 @@
+#+TITLE: API Reference — QUASAR.CONTROL-PLANE
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** control-plane
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+The control plane owns canonical workspace state. All mutations pass
+through a single-writer actor. The plane never leaks Lisp conditions to
+clients.
+- Slots: =actor-system=, =command-actor=, =handlers=, =workspaces=, =store=, =subscribers=, =import-sessions=, =python-actors-executor=, =started-p=, =lock=
+
+* Functions
+*** bounded-wire-result
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(bounded-wire-result (QUASAR.CONTROL-PLANE::RESULT QUASAR.CONTROL-PLANE::ENVELOPE
+ QUASAR.CONTROL-PLANE::BYTE-LIMIT))
+#+end_src
+Undocumented in source.
+*** broadcast-event
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(broadcast-event (QUASAR.CONTROL-PLANE::PLANE QUASAR.CONTROL-PLANE::EVENT
+ QUASAR.WORKSPACE:WORKSPACE-ID QUASAR.CONTROL-PLANE::REVISION
+ QUASAR.CONTROL-PLANE::OPERATION-ID QUASAR.CONTROL-PLANE::PAYLOAD &KEY
+ QUASAR.CONTROL-PLANE::TRANSACTION-ID QUASAR.CONTROL-PLANE::EVENT-INDEX
+ QUASAR.CONTROL-PLANE::EVENT-COUNT))
+#+end_src
+Undocumented in source.
+*** control-plane-capabilities
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(control-plane-capabilities (QUASAR.CONTROL-PLANE::PLANE))
+#+end_src
+Undocumented in source.
+*** make-control-plane
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(make-control-plane (&KEY (QUASAR.CONTROL-PLANE::STORE (QUASAR.STORE:MAKE-MEMORY-STORE))
+ QUASAR.CONTROL-PLANE::AUTODIG-STORE))
+#+end_src
+Undocumented in source.
+*** register-async-command
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(register-async-command (QUASAR.CONTROL-PLANE::PLANE QUASAR.CONTROL-PLANE::NAME
+ QUASAR.CONTROL-PLANE::HANDLER))
+#+end_src
+Undocumented in source.
+*** register-command
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(register-command (QUASAR.CONTROL-PLANE::PLANE QUASAR.CONTROL-PLANE::NAME
+ QUASAR.CONTROL-PLANE::HANDLER))
+#+end_src
+Undocumented in source.
+*** start-control-plane
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(start-control-plane (QUASAR.CONTROL-PLANE::PLANE))
+#+end_src
+Undocumented in source.
+*** stop-control-plane
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(stop-control-plane (QUASAR.CONTROL-PLANE::PLANE))
+#+end_src
+Undocumented in source.
+*** submit-command
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(submit-command (QUASAR.CONTROL-PLANE::PLANE QUASAR.CONTROL-PLANE::ENCODED
+ QUASAR.CONTROL-PLANE::REPLY &KEY QUASAR.CONTROL-PLANE::PRINCIPAL
+ (QUASAR.CONTROL-PLANE::AUTHORITY-KIND :INTERNAL)))
+#+end_src
+Submit a wire command with optional server-authenticated authority context.
+
+PRINCIPAL and AUTHORITY-KIND are transport-side values. They are never decoded
+from the client JSON envelope.
+*** submit-decoded
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(submit-decoded (QUASAR.CONTROL-PLANE::PLANE QUASAR.CONTROL-PLANE::ENVELOPE
+ QUASAR.CONTROL-PLANE::REPLY &KEY QUASAR.CONTROL-PLANE::PRINCIPAL
+ (QUASAR.CONTROL-PLANE::AUTHORITY-KIND :INTERNAL)))
+#+end_src
+Submit an already decoded command with server-authenticated authority context.
+*** subscribe
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(subscribe (QUASAR.CONTROL-PLANE::PLANE QUASAR.CONTROL-PLANE::HANDLER))
+#+end_src
+Undocumented in source.
+*** unregister-command
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(unregister-command (QUASAR.CONTROL-PLANE::PLANE QUASAR.CONTROL-PLANE::NAME))
+#+end_src
+Undocumented in source.
+*** unsubscribe
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(unsubscribe (QUASAR.CONTROL-PLANE::PLANE QUASAR.CONTROL-PLANE::ID))
+#+end_src
+Undocumented in source.
+
+* Generic Functions
+*** control-plane-actor-system
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(control-plane-actor-system (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** control-plane-store
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(control-plane-store (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** control-plane-workspaces
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONTROL-PLANE
+:END:
+#+begin_src lisp
+(control-plane-workspaces (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.

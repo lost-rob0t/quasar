@@ -1,0 +1,347 @@
+#+TITLE: API Reference — QUASAR.PROTOCOL
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** +protocol-version+
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+quasar.control.v1
+
+* Types and Classes
+*** command-envelope
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+Undocumented in source.
+- Slots: =id=, =command=, =payload=, =client=, =workspace=
+
+* Conditions
+*** quasar-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+Undocumented in source.
+- Slots: =code=, =message=, =details=
+
+* Functions
+*** array-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(array-p (QUASAR.PROTOCOL::VALUE))
+#+end_src
+Return T if VALUE is a JSON array.
+Handles two representations:
+  - Our convention: (:array . elements)
+  - JSOWN native (from jsown:parse): a plain list of elements.
+A JSOWN object (:obj . pairs) is excluded by the :OBJ tag. Scalars
+(strings, numbers, :null/:false/:true keywords) are not cons cells and
+are therefore excluded. This function is only ever called on JSOWN
+*values* (never on bare key-value pairs), so a plain list whose first
+element is a string — e.g. JSOWN's parse of ["doc1"] — is a valid
+array, not an object pair.
+*** clone-json
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(clone-json (QUASAR.PROTOCOL::VALUE))
+#+end_src
+Deep-clone a JSOWN value (object, array, or scalar).
+  Objects (:obj . pairs) and arrays (:array . elements) are recursively
+  copied; scalars (strings, numbers, T, NIL) are returned as-is because
+  they are immutable in Common Lisp.
+*** command-envelope-client
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(command-envelope-client (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** command-envelope-command
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(command-envelope-command (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** command-envelope-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(command-envelope-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** command-envelope-payload
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(command-envelope-payload (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** command-envelope-workspace
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(command-envelope-workspace (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** decode-command
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(decode-command (QUASAR.PROTOCOL::ENCODED))
+#+end_src
+Parse and validate a v1 command envelope. Returns a COMMAND-ENVELOPE.
+*** empty-array
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+Undocumented in source.
+*** empty-object
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+Undocumented in source.
+*** encode
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(encode (QUASAR.PROTOCOL::OBJECT))
+#+end_src
+Undocumented in source.
+*** encode-error
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(encode-error (QUASAR.PROTOCOL::ID QUASAR.PROTOCOL::CODE QUASAR.PROTOCOL::MESSAGE &OPTIONAL
+ QUASAR.PROTOCOL::DETAILS))
+#+end_src
+Undocumented in source.
+*** encode-event
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(encode-event (QUASAR.PROTOCOL::EVENT QUASAR.PROTOCOL::WORKSPACE-ID QUASAR.PROTOCOL::REVISION
+ QUASAR.PROTOCOL::OPERATION-ID QUASAR.PROTOCOL::PAYLOAD &KEY
+ QUASAR.PROTOCOL::TRANSACTION-ID QUASAR.PROTOCOL::EVENT-INDEX
+ QUASAR.PROTOCOL::EVENT-COUNT))
+#+end_src
+Undocumented in source.
+*** encode-result
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(encode-result (QUASAR.PROTOCOL::ID QUASAR.PROTOCOL::RESULT))
+#+end_src
+Undocumented in source.
+*** ensure-array
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(ensure-array (QUASAR.PROTOCOL::VALUE QUASAR.PROTOCOL::FIELD &OPTIONAL
+ (QUASAR.PROTOCOL::CODE "protocol.invalid-envelope")))
+#+end_src
+Undocumented in source.
+*** ensure-object
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(ensure-object (QUASAR.PROTOCOL::VALUE QUASAR.PROTOCOL::FIELD &OPTIONAL
+ (QUASAR.PROTOCOL::CODE "protocol.invalid-envelope")))
+#+end_src
+Undocumented in source.
+*** ensure-object-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(ensure-object-id (QUASAR.PROTOCOL::OBJECT QUASAR.PROTOCOL::FIELD &OPTIONAL
+ (QUASAR.PROTOCOL::CODE "protocol.invalid-envelope")))
+#+end_src
+Undocumented in source.
+*** ensure-string
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(ensure-string (QUASAR.PROTOCOL::VALUE QUASAR.PROTOCOL::FIELD &OPTIONAL
+ (QUASAR.PROTOCOL::CODE "protocol.invalid-envelope")))
+#+end_src
+Undocumented in source.
+*** json-array
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(json-array (&REST VALUES))
+#+end_src
+Undocumented in source.
+*** json-get
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(json-get (QUASAR.PROTOCOL::OBJECT QUASAR.PROTOCOL::KEY))
+#+end_src
+Undocumented in source.
+*** json-object
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(json-object (&REST QUASAR.PROTOCOL::PAIRS))
+#+end_src
+Undocumented in source.
+*** json-value
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(json-value (QUASAR.PROTOCOL::OBJECT QUASAR.PROTOCOL::KEY &OPTIONAL
+ QUASAR.PROTOCOL::DEFAULT))
+#+end_src
+Undocumented in source.
+*** make-command-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(make-command-envelope (&KEY ((:ID #:ID) NIL) ((:COMMAND #:COMMAND) NIL) ((:PAYLOAD #:PAYLOAD) NIL)
+ ((:CLIENT #:CLIENT) NIL) ((:WORKSPACE #:WORKSPACE) NIL)))
+#+end_src
+Undocumented in source.
+*** make-quasar-error
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(make-quasar-error (QUASAR.PROTOCOL::CODE QUASAR.PROTOCOL::MESSAGE &OPTIONAL
+ QUASAR.PROTOCOL::DETAILS))
+#+end_src
+Undocumented in source.
+*** object-keys
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(object-keys (QUASAR.PROTOCOL::OBJECT))
+#+end_src
+Undocumented in source.
+*** object-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(object-p (QUASAR.PROTOCOL::VALUE))
+#+end_src
+Undocumented in source.
+*** object-set
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(object-set (QUASAR.PROTOCOL::OBJECT QUASAR.PROTOCOL::KEY QUASAR.PROTOCOL::VALUE))
+#+end_src
+Undocumented in source.
+*** quasar-error-to-envelope
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(quasar-error-to-envelope (QUASAR.PROTOCOL::ID CONDITION))
+#+end_src
+Undocumented in source.
+*** require-canonical-document
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(require-canonical-document (QUASAR.PROTOCOL::DOCUMENT))
+#+end_src
+All new writes and actor outputs must satisfy the immutable generated contract.
+*** starintel-document-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(starintel-document-id (QUASAR.PROTOCOL::DOCUMENT))
+#+end_src
+Read canonical IDs, or explicitly preserve historical IDs during storage reads.
+
+* Generic Functions
+*** quasar-error-code
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(quasar-error-code (CONDITION))
+#+end_src
+Undocumented in source.
+*** quasar-error-details
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(quasar-error-details (CONDITION))
+#+end_src
+Undocumented in source.
+*** quasar-error-message
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.PROTOCOL
+:END:
+#+begin_src lisp
+(quasar-error-message (CONDITION))
+#+end_src
+Undocumented in source.

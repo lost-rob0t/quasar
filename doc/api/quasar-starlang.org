@@ -1,0 +1,20 @@
+#+TITLE: API Reference — QUASAR.STARLANG
+System: =QUASAR-STARLANG=
+#+OPTIONS: toc:2 num:nil
+
+* Functions
+*** install-starlang-commands
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STARLANG
+:END:
+#+begin_src lisp
+(install-starlang-commands (PLANE))
+#+end_src
+Undocumented in source.
+*** starlang-available-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STARLANG
+:END:
+Undocumented in source.
