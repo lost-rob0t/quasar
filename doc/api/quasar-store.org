@@ -1,0 +1,297 @@
+#+TITLE: API Reference — QUASAR.STORE
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** memory-store
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.STORE
+:END:
+Focused in-memory implementation used by unit tests.
+- Slots: =workspaces=, =journals=, =lock=
+*** tek9-store
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.STORE
+:END:
+Process-durable Quasar store. One Tek9/LMDB environment remains open for
+the store lifetime; canonical data uses Tek9's full durability profile.
+- Slots: =path=, =database=, =failure-hook=, =last-commit-stats=
+*** workspace-store
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.STORE
+:END:
+Persistence boundary for canonical workspace state. Quasar's actor applies
+application semantics first; stores receive validated candidate state and typed
+record-level persistence changes.
+
+* Conditions
+*** unsupported-storage-schema
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: QUASAR.STORE
+:END:
+Undocumented in source.
+- Slots: =found=, =supported=
+
+* Functions
+*** default-tek9-path
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+Return Quasar's production XDG data path for its embedded Tek9 database.
+*** make-memory-store
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+Undocumented in source.
+*** make-tek9-store
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(make-tek9-store (&KEY (QUASAR.STORE::PATH (QUASAR.STORE:DEFAULT-TEK9-PATH))
+ QUASAR.STORE::FAILURE-HOOK))
+#+end_src
+Open one full-durability Tek9 environment for Quasar at PATH.
+*** streaming-store-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(streaming-store-p (QUASAR.STORE::STORE))
+#+end_src
+Undocumented in source.
+
+* Generic Functions
+*** abort-import-stage
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(abort-import-stage (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID QUASAR.STORE::STAGE-ID
+ QUASAR.STORE::NOW))
+#+end_src
+Idempotently abort and remove one durable import stage.
+*** accept-import-chunk
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(accept-import-chunk (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID QUASAR.STORE::STAGE-ID SEQUENCE
+ QUASAR.STORE::OPERATIONS QUASAR.STORE::NOW))
+#+end_src
+Atomically validate and durably accept one sequenced import chunk.
+*** append-operation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(append-operation (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID QUASAR.STORE::OPERATION))
+#+end_src
+Append one durable journal OPERATION for WORKSPACE-ID.
+*** begin-import-stage
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(begin-import-stage (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID QUASAR.STORE::STAGE-ID
+ QUASAR.STORE::BASE-REVISION QUASAR.STORE::NOW))
+#+end_src
+Create one durable OPEN import stage.
+*** cleanup-expired-import-stages
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(cleanup-expired-import-stages (QUASAR.STORE::STORE QUASAR.STORE::NOW &KEY QUASAR.STORE::TTL-SECONDS))
+#+end_src
+Remove expired OPEN stages without scanning unrelated canonical records.
+*** close-store
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(close-store (QUASAR.STORE::STORE))
+#+end_src
+Release resources owned by STORE.
+*** commit-workspace
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(commit-workspace (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE QUASAR.STORE::OPERATION))
+#+end_src
+Atomically persist WORKSPACE's validated changed records, workspace metadata,
+and OPERATION. A failure exposes none of the candidate changes.
+*** direct-document
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(direct-document (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID QUASAR.STORE::DOCUMENT-ID))
+#+end_src
+Fetch one canonical document without materializing its workspace.
+*** direct-document-list
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(direct-document-list (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID))
+#+end_src
+Fetch canonical documents directly from the store in stable key order.
+*** direct-graph-snapshot
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(direct-graph-snapshot (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID QUASAR.STORE::GRAPH-ID))
+#+end_src
+Return one durable graph without restoring the document corpus.
+*** direct-workspace-revision
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(direct-workspace-revision (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID))
+#+end_src
+Return the durable canonical workspace revision without restoring its corpus.
+*** direct-workspace-snapshot-page
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(direct-workspace-snapshot-page (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID QUASAR.STORE::OFFSET
+ QUASAR.STORE::BYTE-LIMIT))
+#+end_src
+Return one bounded document page plus durable workspace/graph metadata.
+*** fetch-document-batch
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(fetch-document-batch (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID QUASAR.STORE::REQUEST))
+#+end_src
+Undocumented in source.
+*** graph-membership
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(graph-membership (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID QUASAR.STORE::REQUEST))
+#+end_src
+Page a graph's member document IDs from node sidecar rows.
+*** load-workspace
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(load-workspace (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID))
+#+end_src
+Return WORKSPACE-ID or NIL when it has never been persisted.
+*** promote-import-stage
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(promote-import-stage (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID QUASAR.STORE::STAGE-ID
+ QUASAR.STORE::OPERATION-ID QUASAR.STORE::CLIENT QUASAR.STORE::NOW))
+#+end_src
+Atomically promote one durable stage into canonical workspace state.
+*** purge-workspace-documents
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(purge-workspace-documents (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID))
+#+end_src
+Durably remove every canonical document row of the workspace while
+preserving graphs, settings, and workspace metadata. Returns the number
+of documents that were present before the purge.
+*** save-workspace
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(save-workspace (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE))
+#+end_src
+Persist a complete workspace explicitly. Normal control-plane mutations use
+COMMIT-WORKSPACE and its record-level candidate delta instead.
+*** search-documents
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(search-documents (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID QUASAR.STORE::REQUEST))
+#+end_src
+Undocumented in source.
+*** store-journal-entries
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(store-journal-entries (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID))
+#+end_src
+Return journal entries for WORKSPACE-ID in revision order.
+*** tek9-store-failure-hook
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(tek9-store-failure-hook (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** tek9-store-last-commit-stats
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(tek9-store-last-commit-stats (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** tek9-store-path
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(tek9-store-path (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** workspace-bootstrap
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STORE
+:END:
+#+begin_src lisp
+(workspace-bootstrap (QUASAR.STORE::STORE QUASAR.STORE::WORKSPACE-ID))
+#+end_src
+Undocumented in source.

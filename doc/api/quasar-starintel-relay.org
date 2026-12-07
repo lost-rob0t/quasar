@@ -1,0 +1,14 @@
+#+TITLE: API Reference — QUASAR.STARINTEL-RELAY
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Functions
+*** install-starintel-relay-commands
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.STARINTEL-RELAY
+:END:
+#+begin_src lisp
+(install-starintel-relay-commands (PLANE))
+#+end_src
+Undocumented in source.

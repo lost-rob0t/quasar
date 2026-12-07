@@ -1,0 +1,110 @@
+#+TITLE: API Reference — QUASAR.CONFIG
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** *autodig-filesystem-path*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.CONFIG
+:END:
+Undocumented in source.
+*** *autodig-persistence-backend*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.CONFIG
+:END:
+Undocumented in source.
+*** *log-file-format*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.CONFIG
+:END:
+Undocumented in source.
+*** *log-file-path*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.CONFIG
+:END:
+Undocumented in source.
+*** *log-immediate-flush*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.CONFIG
+:END:
+Undocumented in source.
+*** *log-level*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.CONFIG
+:END:
+Undocumented in source.
+*** *log-sink*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.CONFIG
+:END:
+Undocumented in source.
+
+* Functions
+*** default-autodig-filesystem-path
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONFIG
+:END:
+Undocumented in source.
+*** default-init-path
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONFIG
+:END:
+Undocumented in source.
+*** default-log-file-path
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONFIG
+:END:
+Undocumented in source.
+*** ensure-init-file
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONFIG
+:END:
+#+begin_src lisp
+(ensure-init-file (QUASAR.CONFIG::PATH))
+#+end_src
+Undocumented in source.
+*** load-init-file
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONFIG
+:END:
+#+begin_src lisp
+(load-init-file (QUASAR.CONFIG::PATH))
+#+end_src
+Load PATH as trusted executable Common Lisp configuration.
+Errors are intentionally propagated so production startup fails closed.
+*** reset-config
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONFIG
+:END:
+Undocumented in source.
+*** resolve-init-path
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONFIG
+:END:
+#+begin_src lisp
+(resolve-init-path (&OPTIONAL (QUASAR.CONFIG::ARGUMENTS (UIOP/IMAGE:COMMAND-LINE-ARGUMENTS))))
+#+end_src
+Undocumented in source.
+*** safe-load-init
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.CONFIG
+:END:
+#+begin_src lisp
+(safe-load-init (QUASAR.CONFIG::PATH))
+#+end_src
+Undocumented in source.

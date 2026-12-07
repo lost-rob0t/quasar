@@ -1,0 +1,419 @@
+#+TITLE: API Reference — QUASAR.WORKSPACE
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** applied-op
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+Undocumented in source.
+- Slots: =event=, =result=, =inverse=
+*** persistence-change
+:PROPERTIES:
+:KIND: struct
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+Undocumented in source.
+- Slots: =kind=, =graph-id=, =id=, =value=
+*** persistent-workspace
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+A candidate workspace carrying already-validated storage deltas.
+
+The delta is runtime metadata, not canonical workspace data. COPY-WORKSPACE
+never copies it, so a committed candidate becomes an ordinary active cache
+whose next candidate starts with an empty commit plan.
+- Slots: =persistence-changes=
+*** workspace
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+Canonical, single-writer-owned workspace state.
+
+OWNED-GRAPHS records which graph IDs this instance may mutate in place. A
+mutation candidate owns nothing at first and clones a graph before its
+first structural mutation (copy-on-write), so candidates share unchanged
+corpus values with their source instead of deep-copying the corpus. The
+durable journal lives in the workspace store, not in this object.
+- Slots: =id=, =revision=, =documents=, =graphs=, =settings=, =owned-graphs=
+
+* Functions
+*** applied-op-event
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(applied-op-event (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** applied-op-inverse
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(applied-op-inverse (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** applied-op-result
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(applied-op-result (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** apply-document-create
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(apply-document-create (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::PAYLOAD))
+#+end_src
+Undocumented in source.
+*** apply-document-delete
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(apply-document-delete (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::PAYLOAD))
+#+end_src
+Undocumented in source.
+*** apply-document-update
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(apply-document-update (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::PAYLOAD))
+#+end_src
+Undocumented in source.
+*** apply-edge-create
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(apply-edge-create (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::PAYLOAD))
+#+end_src
+Undocumented in source.
+*** apply-edge-delete
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(apply-edge-delete (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::PAYLOAD))
+#+end_src
+Undocumented in source.
+*** apply-edge-update
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(apply-edge-update (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::PAYLOAD))
+#+end_src
+Undocumented in source.
+*** apply-graph-activate
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(apply-graph-activate (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::PAYLOAD))
+#+end_src
+Undocumented in source.
+*** apply-graph-delete
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(apply-graph-delete (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::PAYLOAD))
+#+end_src
+Undocumented in source.
+*** apply-graph-put
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(apply-graph-put (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::PAYLOAD))
+#+end_src
+Undocumented in source.
+*** apply-node-create
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(apply-node-create (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::PAYLOAD))
+#+end_src
+Undocumented in source.
+*** apply-node-delete
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(apply-node-delete (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::PAYLOAD))
+#+end_src
+Undocumented in source.
+*** apply-node-update
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(apply-node-update (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::PAYLOAD))
+#+end_src
+Undocumented in source.
+*** array-elements
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(array-elements (ARRAY))
+#+end_src
+Undocumented in source.
+*** clear-workspace-persistence-changes
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(clear-workspace-persistence-changes (QUASAR.WORKSPACE:WORKSPACE))
+#+end_src
+Undocumented in source.
+*** commit-operations
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(commit-operations (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::OPERATIONS))
+#+end_src
+Apply every operation with per-operation diagnostics and enriched failures.
+*** copy-workspace
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(copy-workspace (QUASAR.WORKSPACE::SOURCE))
+#+end_src
+Return an isolated mutation candidate with an empty persistence plan.
+
+Tables are copied but document and graph values are shared with SOURCE:
+document operations replace values wholesale, and structural graph
+mutations clone-on-write first (see PRIVATE-GRAPH), so candidate setup
+allocates table entries rather than a corpus-sized deep copy. The durable
+journal belongs to the store and is not copied.
+*** dispatch-operation
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(dispatch-operation (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::OPERATION))
+#+end_src
+Dispatch OPERATION and append its already-validated storage delta.
+
+The ordinary workspace dispatcher remains the only place that applies command
+semantics. Persistence changes are derived from its canonical APPLIED-OP only
+after successful validation and mutation.
+*** graph-edge
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(graph-edge (QUASAR.WORKSPACE::GRAPH QUASAR.WORKSPACE::EDGE-ID))
+#+end_src
+Undocumented in source.
+*** graph-edges
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(graph-edges (QUASAR.WORKSPACE::GRAPH))
+#+end_src
+Undocumented in source.
+*** graph-node
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(graph-node (QUASAR.WORKSPACE::GRAPH QUASAR.WORKSPACE::NODE-ID))
+#+end_src
+Undocumented in source.
+*** graph-nodes
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(graph-nodes (QUASAR.WORKSPACE::GRAPH))
+#+end_src
+Undocumented in source.
+*** graph-snapshot
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(graph-snapshot (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::GRAPH-ID))
+#+end_src
+Undocumented in source.
+*** make-persistence-change
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(make-persistence-change (&KEY QUASAR.WORKSPACE::KIND QUASAR.WORKSPACE::GRAPH-ID QUASAR.WORKSPACE::ID
+ QUASAR.WORKSPACE::VALUE))
+#+end_src
+Undocumented in source.
+*** make-workspace
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(make-workspace (&KEY (QUASAR.WORKSPACE::ID "default")))
+#+end_src
+Undocumented in source.
+*** persistence-change-graph-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(persistence-change-graph-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** persistence-change-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(persistence-change-id (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** persistence-change-kind
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(persistence-change-kind (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** persistence-change-value
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(persistence-change-value (SB-KERNEL:INSTANCE))
+#+end_src
+Undocumented in source.
+*** workspace-graph
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(workspace-graph (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::GRAPH-ID))
+#+end_src
+Undocumented in source.
+*** workspace-snapshot
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(workspace-snapshot (QUASAR.WORKSPACE:WORKSPACE))
+#+end_src
+Undocumented in source.
+*** workspace-snapshot-page
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(workspace-snapshot-page (QUASAR.WORKSPACE:WORKSPACE QUASAR.WORKSPACE::OFFSET
+ QUASAR.WORKSPACE::BYTE-LIMIT))
+#+end_src
+Return an authoritative snapshot with a size-bounded document page.
+
+* Generic Functions
+*** workspace-documents
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(workspace-documents (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** workspace-graphs
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(workspace-graphs (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** workspace-id
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(workspace-id (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** workspace-persistence-changes
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(workspace-persistence-changes (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** workspace-revision
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(workspace-revision (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.
+*** workspace-settings
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.WORKSPACE
+:END:
+#+begin_src lisp
+(workspace-settings (SB-PCL::OBJECT))
+#+end_src
+Undocumented in source.

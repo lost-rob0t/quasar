@@ -1,0 +1,227 @@
+#+TITLE: API Reference — QUASAR.LOG
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Types and Classes
+*** json-lines-layout
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.LOG
+:END:
+One event per line as a single JSON object with
+timestamp, level, subsystem, event, message, and structured field
+context.
+*** text-layout
+:PROPERTIES:
+:KIND: class
+:PACKAGE: QUASAR.LOG
+:END:
+One event per line in the historical Quasar
+diagnostic style: [quasar] ISO8601Z LEVEL subsystem event key=value...
+
+* Conditions
+*** log-config-error
+:PROPERTIES:
+:KIND: condition
+:PACKAGE: QUASAR.LOG
+:END:
+Undocumented in source.
+- Slots: =message=
+
+* Functions
+*** apply-config
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(apply-config (&KEY (QUASAR.LOG::SINK NIL QUASAR.LOG::SINK-SUPPLIED-P)
+ (QUASAR.LOG::FILE-PATH NIL QUASAR.LOG::FILE-PATH-SUPPLIED-P)
+ (QUASAR.LOG::LEVEL NIL QUASAR.LOG::LEVEL-SUPPLIED-P)
+ (QUASAR.LOG::FILE-FORMAT NIL QUASAR.LOG::FILE-FORMAT-SUPPLIED-P)
+ (QUASAR.LOG::IMMEDIATE-FLUSH NIL QUASAR.LOG::IMMEDIATE-FLUSH-SUPPLIED-P)))
+#+end_src
+Configure the Quasar logging facility.
+
+Arguments left as NIL default to the corresponding quasar.config
+special variables, so an init file only needs to set the variables it
+cares about. Configuration errors signal LOG-CONFIG-ERROR before any
+sink state changes, and never leave a half-configured facility behind.
+*** configured-log-level
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+Resolve the log level from the environment.
+
+Local developer processes are intentionally verbose by default. CI is
+quieter unless QUASAR_LOG_LEVEL=debug is explicitly requested. Unknown
+environment values fail closed.
+*** ensure-event-logger
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+Return the event logger, configuring default stdout logging on
+first use so early events are never silently dropped.
+*** event-logger
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+Undocumented in source.
+*** event-timestamp
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(event-timestamp (&OPTIONAL (QUASAR.LOG::UNIVERSAL-TIME (GET-UNIVERSAL-TIME))))
+#+end_src
+Render UNIVERSAL-TIME as an ISO 8601 UTC timestamp.
+*** flush-logs
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+Flush every configured log sink.
+*** log-debug
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(log-debug (QUASAR.LOG::SUBSYSTEM QUASAR.LOG::EVENT &REST QUASAR.LOG::FIELDS))
+#+end_src
+Undocumented in source.
+*** log-error
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(log-error (QUASAR.LOG::SUBSYSTEM QUASAR.LOG::EVENT &REST QUASAR.LOG::FIELDS))
+#+end_src
+Undocumented in source.
+*** log-event
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(log-event (QUASAR.LOG::LEVEL QUASAR.LOG::SUBSYSTEM QUASAR.LOG::EVENT &REST
+ QUASAR.LOG::FIELDS))
+#+end_src
+Emit one structured Quasar event.
+
+LEVEL is one of :debug :info :warn :error :fatal. SUBSYSTEM and EVENT
+preserve the historical vocabulary (for example "control-plane"
+"command.received"). FIELDS is a property list of structured
+context; :request-id and :workspace are lifted into dedicated JSON
+sink fields, and :message carries a human-readable message.
+
+Returns NIL and never signals: sink failures are contained by the
+log4cl appender error path so logging can never crash Quasar.
+*** log-fatal
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(log-fatal (QUASAR.LOG::SUBSYSTEM QUASAR.LOG::EVENT &REST QUASAR.LOG::FIELDS))
+#+end_src
+Undocumented in source.
+*** log-info
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(log-info (QUASAR.LOG::SUBSYSTEM QUASAR.LOG::EVENT &REST QUASAR.LOG::FIELDS))
+#+end_src
+Undocumented in source.
+*** log-level-rank
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(log-level-rank (QUASAR.LOG::LEVEL))
+#+end_src
+Severity rank where a record is emitted when its rank is >= the
+configured rank. Mirrors the historical Quasar ordering; the new
+facility delegates filtering to the log4cl hierarchy but keeps this
+predicate for compatibility.
+*** log-warn
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(log-warn (QUASAR.LOG::SUBSYSTEM QUASAR.LOG::EVENT &REST QUASAR.LOG::FIELDS))
+#+end_src
+Undocumented in source.
+*** make-json-lines-layout
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+Undocumented in source.
+*** make-text-layout
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+Undocumented in source.
+*** parse-log-level
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(parse-log-level (QUASAR.LOG::VALUE))
+#+end_src
+Parse VALUE as a Quasar log level keyword.
+
+Signals LOG-CONFIG-ERROR for unknown levels so configuration fails
+closed instead of silently falling back.
+*** resolve-log-level
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(resolve-log-level (QUASAR.LOG::INIT-FILE-LEVEL))
+#+end_src
+INIT-FILE-LEVEL wins when set; otherwise the environment chain in
+CONFIGURED-LOG-LEVEL applies.
+*** shutdown-logging
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+Flush and release every configured log sink.
+
+Safe to call repeatedly and after a failed configuration; appenders
+detach and the file appender closes its stream when its last logger
+reference goes away.
+*** valid-log-level-p
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(valid-log-level-p (QUASAR.LOG::VALUE))
+#+end_src
+Undocumented in source.
+
+* Generic Functions
+*** log-config-error-message
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.LOG
+:END:
+#+begin_src lisp
+(log-config-error-message (CONDITION))
+#+end_src
+Undocumented in source.

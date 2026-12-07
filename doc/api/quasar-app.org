@@ -1,0 +1,66 @@
+#+TITLE: API Reference — QUASAR.APP
+System: =QUASAR-WEB=
+#+OPTIONS: toc:2 num:nil
+
+* Variables and Constants
+*** *control-plane*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.APP
+:END:
+Undocumented in source.
+*** *websocket-server*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.APP
+:END:
+Undocumented in source.
+*** *workspace-store*
+:PROPERTIES:
+:KIND: var
+:PACKAGE: QUASAR.APP
+:END:
+Undocumented in source.
+
+* Functions
+*** main
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.APP
+:END:
+#+begin_src lisp
+(main (&KEY (INSECURE-DEVELOPMENT-P NIL) (OPEN-BROWSER-P NIL) INIT-PATH))
+#+end_src
+Start Quasar after loading its executable Common Lisp init file.
+
+INIT-PATH wins when supplied programmatically. Otherwise --init/-i,
+QUASAR_INIT_FILE, then the XDG config path are used. A missing file is created
+from example_configs/init.lisp. Invalid configuration aborts startup.
+*** start
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.APP
+:END:
+#+begin_src lisp
+(start (&KEY (HOST "127.0.0.1") (PORT 8080) (WS-PORT 8081) (FRONTEND-URL "/")
+ (INSECURE-DEVELOPMENT-P NIL) (OPEN-BROWSER-P NIL) WORKSPACE-STORE STORAGE-PATH
+ (LEGACY-MELISSA-P NIL) (MELISSA-WORKER-COUNT 3)
+ (MELISSA-LICENSE-KEY (UIOP/OS:GETENV "QUASAR_MELISSA_LICENSE_KEY"))
+ MELISSA-CONFIG MELISSA-TRANSPORT))
+#+end_src
+Start Quasar with Tek9 as the production workspace store.
+
+WORKSPACE-STORE may inject an already-created store for deployments or tests.
+Otherwise Quasar owns one full-durability Tek9 store for the process lifetime.
+STORAGE-PATH overrides the normal XDG data path when Quasar creates that store.
+
+The historical in-process Melissa subsystem is
+available only when LEGACY-MELISSA-P is explicitly true; it is off by default
+so Quasar does not run a second Melissa execution path beside
+starintel-pro-actors.
+*** stop
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.APP
+:END:
+Undocumented in source.

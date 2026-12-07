@@ -1,0 +1,46 @@
+#+TITLE: API Reference — QUASAR.ACTORS.MELISSA.BRIDGE
+System: =QUASAR-CONTROL=
+#+OPTIONS: toc:2 num:nil
+
+* Functions
+*** make-http-bridge-actor
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA.BRIDGE
+:END:
+#+begin_src lisp
+(make-http-bridge-actor (QUASAR.ACTORS.MELISSA.BRIDGE::SUBSYSTEM))
+#+end_src
+Undocumented in source.
+*** melissa-subsystem-for
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA.BRIDGE
+:END:
+#+begin_src lisp
+(melissa-subsystem-for (QUASAR.ACTORS.MELISSA.BRIDGE::PLANE))
+#+end_src
+Undocumented in source.
+*** start-melissa-integration
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA.BRIDGE
+:END:
+#+begin_src lisp
+(start-melissa-integration (QUASAR.ACTORS.MELISSA.BRIDGE::PLANE &KEY
+ (QUASAR.ACTORS.MELISSA.BRIDGE::CONFIG
+  (QUASAR.ACTORS.MELISSA:MAKE-MELISSA-CONFIG))
+ (QUASAR.ACTORS.MELISSA.BRIDGE::WORKER-COUNT
+  QUASAR.ACTORS.MELISSA:+DEFAULT-MELISSA-WORKER-COUNT+)
+ QUASAR.ACTORS.MELISSA.BRIDGE::TRANSPORT))
+#+end_src
+Undocumented in source.
+*** stop-melissa-integration
+:PROPERTIES:
+:KIND: fn
+:PACKAGE: QUASAR.ACTORS.MELISSA.BRIDGE
+:END:
+#+begin_src lisp
+(stop-melissa-integration (QUASAR.ACTORS.MELISSA.BRIDGE::PLANE))
+#+end_src
+Undocumented in source.
